@@ -186,10 +186,10 @@
         </ul>
 
         <div class="warning">
-            <p><strong>踩坑提醒：</strong>FFM不是银弹。我曾经见过一个团队在数据量只有100万样本时强行上线FFM，结果AUC比FM还低了1.5个点——过拟合导致泛化能力下降。FFM更适合大厂级别的数据量（千万到亿级样本）。如果你的数据量在百万级，先试试FM，大概率就够了。</p>
+            <p><strong>踩坑提醒：</strong>FFM不是银弹。设想一个教学示意场景：数据量只有百万级样本却直接上FFM，参数比FM多了几十倍，模型会把训练集里的噪声也拟合进去，验证集上的排序效果反而可能不如FM。这不是某个团队的真实案例，而是参数规模与数据量不匹配时的典型失败模式。FFM更适合千万到亿级样本的量级。如果你的数据量在百万级，先试试FM，大概率就够了。</p>
         </div>
 
-        <p class="source-note">来源说明："AUC 低 1.5 个点"为个体团队排练经验的教学示意，缺乏可复现的公开数据，仅用于提醒过拟合风险。FM 的原始定义参见 Rendle, <a href="https://doi.org/10.1109/ICDM.2010.127" rel="noopener noreferrer">Factorization Machines</a>, ICDM 2010；FFM 参见 Juan et al., <a href="https://doi.org/10.1145/2959100.2959134" rel="noopener noreferrer">Field-aware Factorization Machines for CTR Prediction</a>, RecSys 2016。</p>
+        <p class="source-note">来源说明：上段为教学示意（参数更多、数据更少时过拟合风险更高），不含任何实测数字。FM 的原始定义参见 Rendle, <a href="https://doi.org/10.1109/ICDM.2010.127" rel="noopener noreferrer">Factorization Machines</a>, ICDM 2010；FFM 参见 Juan et al., <a href="https://doi.org/10.1145/2959100.2959134" rel="noopener noreferrer">Field-aware Factorization Machines for CTR Prediction</a>, RecSys 2016。</p>
 
         <p>下面的表格总结了LR、FM、FFM三者的关键差异：</p>
 
